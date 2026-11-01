@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tennis Switch Entry</title>
+  <style>
+    :root {
+      --ink: #1d2327;
+      --paper: #f6f3ec;
+      --clay: #b5532c;
+      --line: #d8d0c0;
+      --error: #a32020;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    h2 {
+      border-bottom: 2px solid var(--clay);
+      padding-bottom: 4px;
+      font-size: 1.4rem;
+    }
+    form {
+      display: grid;
+      gap: 14px;
+    }
+    label {
+      display: grid;
+      gap: 4px;
+      font-weight: bold;
+    }
+    .hint {
+      font-weight: normal;
+      font-size: 0.85rem;
+      color: #5a5f63;
+    }
+    input {
+      font: inherit;
+      padding: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    input:invalid:not(:placeholder-shown) {
+      border-color: var(--error);
+    }
+    .error {
+      color: var(--error);
+      min-height: 1.2em;
+      margin: 0;
+    }
+    button {
+      font: inherit;
+      padding: 8px 14px;
+      border: none;
+      background: var(--ink);
+      color: var(--paper);
+      cursor: pointer;
+      justify-self: start;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    td.url {
+      word-break: break-all;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Tennis players who switched countries</h1>
+    <p>The same data entry as <code>cli_data_entry.py</code>, as a web form. Add a switch, check it in the table (remove it if it's wrong), then download everything as JSON.</p>
+
+    <h2>Add a switch</h2>
+    <form id="entry-form" novalidate>
+      <label>Player name
+        <input name="player" required placeholder=" ">
+      </label>
+      <label>Country they used to represent <span class="hint">3-letter code, e.g. RUS</span>
+        <input name="from_nation" required pattern="[A-Za-z]{3}" maxlength="3" placeholder=" ">
+      </label>
+      <label>Country they represent now <span class="hint">3-letter code, or NEUTRAL</span>
+        <input name="to_nation" required pattern="[A-Za-z]{3}|[Nn][Ee][Uu][Tt][Rr][Aa][Ll]" placeholder=" ">
+      </label>
+      <label>Year of the switch <span class="hint">4 digits</span>
+        <input name="switch_year" required pattern="\d{4}" inputmode="numeric" maxlength="4" placeholder=" ">
+      </label>
+      <label>Source link <span class="hint">full link starting with http</span>
+        <input name="source_url" type="url" required placeholder=" ">
+      </label>
+      <p class="error" id="error" role="alert"></p>
+      <button type="submit">Add to table</button>
+    </form>
+
+    <h2>Records</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Player</th><th>From</th><th>To</th><th>Year</th><th>Source</th><th></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty">No records yet.</p>
+    <div class="actions">
+      <button id="download" type="button">Download JSON</button>
+      <button id="clear" type="button" class="secondary">Clear all</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("entry-form");
+    const errorBox = document.getElementById("error");
+    const tbody = document.getElementById("rows");
+    const empty = document.getElementById("empty");
+    const records = [];
+
+    const LABELS = {
+      player: "Player name",
+      from_nation: "Old country (3 letters)",
+      to_nation: "New country (3 letters or NEUTRAL)",
+      switch_year: "Year (4 digits)",
+      source_url: "Source link (starting with http)",
+    };
+
+    function render() {
+      tbody.innerHTML = "";
+      records.forEach((r, i) => {
+        const tr = document.createElement("tr");
+        [r.player, r.from_nation, r.to_nation, r.switch_year, r.source_url].forEach((value, col) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          if (col === 4) td.className = "url";
+          tr.appendChild(td);
+        });
+        const td = document.createElement("td");
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "secondary";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => { records.splice(i, 1); render(); });
+        td.appendChild(remove);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+      empty.hidden = records.length > 0;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const bad = [...form.elements].filter((el) => el.name && !el.checkValidity());
+      if (bad.length) {
+        errorBox.textContent = "Check these fields: " + bad.map((el) => LABELS[el.name]).join(", ");
+        bad[0].focus();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form));
+      Object.keys(data).forEach((k) => { data[k] = data[k].trim(); });
+      data.from_nation = data.from_nation.toUpperCase();
+      data.to_nation = data.to_nation.toUpperCase();
+      records.push(data);
+      errorBox.textContent = "";
+      form.reset();
+      render();
+    });
+
+    document.getElementById("download").addEventListener("click", () => {
+      if (!records.length) {
+        errorBox.textContent = "Add at least one record before downloading.";
+        return;
+      }
+      const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "tennis_switches.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      records.length = 0;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

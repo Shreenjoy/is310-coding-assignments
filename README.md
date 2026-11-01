@@ -37,3 +37,24 @@ Working on macOS (Apple Silicon) with zsh. Python 3.14.6 comes from my Anaconda
 install, which is why the prompt shows `(base)`. Git is the Apple-bundled
 version. Used Homebrew to install the GitHub CLI, which handled repo creation
 and auth in one step.
+
+## Hypothesis Username
+
+TODO: add my Hypothesis username here.
+
+## AI Tool/Workflow
+
+I'm using Claude this semester, both the chat app and Claude Code in the terminal. I use it to explain errors, draft scripts and check my work, and I log the prompts and responses in an `ai-chat-log.md` in each assignment folder.
+
+## Assignments
+
+| Folder | Assignment |
+| --- | --- |
+| `command-line-maze/` | Lost & Found in the Cultural Command Line |
+| `source-and-style/` | Source and Style |
+| `first_script.py` | Scripting Python Foundations (optional) |
+| `python-libraries/` | Command Line Data Curation |
+| `web-scraping/` | Community Wikis and Web Scraping |
+| `api-getting-data/` | GETting Culture Across APIs |
+
+Doing It Live is hosted in a separate repo, `Shreenjoy.github.io`.

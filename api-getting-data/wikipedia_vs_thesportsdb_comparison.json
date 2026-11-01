@@ -1,0 +1,92 @@
+[
+  {
+    "player": "Elena Rybakina",
+    "project_from": "RUS",
+    "project_to": "KAZ",
+    "sportsdb_nationality": "Kazakhstan",
+    "nationality_check": "matches current flag",
+    "wikipedia_languages": 51,
+    "covered_in": "ru:yes; kk:yes"
+  },
+  {
+    "player": "Alexander Bublik",
+    "project_from": "RUS",
+    "project_to": "KAZ",
+    "sportsdb_nationality": "Kazakhstan",
+    "nationality_check": "matches current flag",
+    "wikipedia_languages": 24,
+    "covered_in": "ru:yes; kk:no"
+  },
+  {
+    "player": "Yulia Putintseva",
+    "project_from": "RUS",
+    "project_to": "KAZ",
+    "sportsdb_nationality": "Kazakhstan",
+    "nationality_check": "matches current flag",
+    "wikipedia_languages": 31,
+    "covered_in": "ru:yes; kk:yes"
+  },
+  {
+    "player": "Mikhail Kukushkin",
+    "project_from": "RUS",
+    "project_to": "KAZ",
+    "sportsdb_nationality": "Kazakhstan",
+    "nationality_check": "matches current flag",
+    "wikipedia_languages": 28,
+    "covered_in": "ru:yes; kk:yes"
+  },
+  {
+    "player": "Andrey Golubev",
+    "project_from": "RUS",
+    "project_to": "KAZ",
+    "sportsdb_nationality": "Kazakhstan",
+    "nationality_check": "matches current flag",
+    "wikipedia_languages": 23,
+    "covered_in": "ru:yes; kk:yes"
+  },
+  {
+    "player": "Alexander Shevchenko",
+    "project_from": "RUS",
+    "project_to": "KAZ",
+    "sportsdb_nationality": "",
+    "nationality_check": "not found in TheSportsDB",
+    "wikipedia_languages": 13,
+    "covered_in": "ru:yes; kk:no"
+  },
+  {
+    "player": "Daria Kasatkina",
+    "project_from": "RUS",
+    "project_to": "AUS",
+    "sportsdb_nationality": "Russia",
+    "nationality_check": "matches OLD country",
+    "wikipedia_languages": 38,
+    "covered_in": "ru:yes; en:yes"
+  },
+  {
+    "player": "Natela Dzalamidze",
+    "project_from": "RUS",
+    "project_to": "GEO",
+    "sportsdb_nationality": "Russia",
+    "nationality_check": "matches OLD country",
+    "wikipedia_languages": 14,
+    "covered_in": "ru:yes; ka:no"
+  },
+  {
+    "player": "Andrey Rublev",
+    "project_from": "RUS",
+    "project_to": "NEUTRAL",
+    "sportsdb_nationality": "Russia",
+    "nationality_check": "matches OLD country",
+    "wikipedia_languages": 37,
+    "covered_in": "ru:yes"
+  },
+  {
+    "player": "Aryna Sabalenka",
+    "project_from": "BLR",
+    "project_to": "NEUTRAL",
+    "sportsdb_nationality": "Belarus",
+    "nationality_check": "matches OLD country",
+    "wikipedia_languages": 51,
+    "covered_in": "be:yes; ru:yes"
+  }
+]

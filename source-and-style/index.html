@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Davis Cup, 1913: Rice and McLoughlin</title>
+  <style>
+    :root {
+      --ink: #1d2327;
+      --paper: #f6f3ec;
+      --clay: #b5532c;
+      --line: #d8d0c0;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+    .kicker {
+      color: var(--clay);
+      font-variant: small-caps;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+    h1 {
+      margin: 4px 0 20px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    figure {
+      margin: 0 0 24px;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+    }
+    figcaption {
+      font-size: 0.85rem;
+      color: #5a5f63;
+    }
+    h2 {
+      border-bottom: 2px solid var(--clay);
+      padding-bottom: 4px;
+      font-size: 1.2rem;
+    }
+    .metadata {
+      list-style: none;
+      padding: 0;
+    }
+    .metadata li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .metadata strong {
+      display: inline-block;
+      min-width: 150px;
+    }
+    a {
+      color: var(--clay);
+    }
+    button {
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      font: inherit;
+    }
+    #catalog-note {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <p class="kicker">Library of Congress, Bain Collection</p>
+    <h1>Tennis match for Davis Cup: Rice and McLoughlin (1913)</h1>
+
+    <figure>
+      <img src="images/rice-mcloughlin-1913.jpg" alt="Black and white photo of a grass tennis court surrounded by packed stands during a 1913 Davis Cup match">
+      <figcaption>Glass plate negative, Bain News Service, June 6, 1913. No known restrictions on publication.</figcaption>
+    </figure>
+
+    <h2>What it shows</h2>
+    <p>American player Maurice McLoughlin and Australian player Horace M. Rice playing in the quarterfinals of the Davis Cup at the West Side Tennis Club in New York City on June 6, 1913. The players are tiny in the frame. What the photographer really caught is the crowd packed around the court.</p>
+    <p>I picked it because the Davis Cup is the oldest example of tennis players being lined up by nation. My project looks at players who switch which country they represent, and this is what "playing for your country" looked like over a hundred years ago.</p>
+
+    <h2>Metadata</h2>
+    <ul class="metadata">
+      <li><strong>Title</strong> Tennis match for Davis Cup - Rice [and] McLoughlin</li>
+      <li><strong>Date</strong> 1913 June 6</li>
+      <li><strong>Publisher</strong> Bain News Service</li>
+      <li><strong>Medium</strong> 1 negative: glass; 5 x 7 in. or smaller</li>
+      <li><strong>Call number</strong> LC-B2- 2712-13 [P&amp;P]</li>
+      <li><strong>Reproduction no.</strong> LC-DIG-ggbain-13191</li>
+      <li><strong>Collection</strong> George Grantham Bain Collection</li>
+      <li><strong>Repository</strong> Library of Congress Prints and Photographs Division</li>
+    </ul>
+
+    <p><button id="toggle-note" type="button">Show catalog note</button></p>
+    <div id="catalog-note" hidden>
+      <p>The catalog says the title comes from data the Bain News Service wrote on the negative. The player names and the match details in the summary were added later from the Flickr Commons project (2009) and a New York Times article from June 7, 1913.</p>
+    </div>
+
+    <h2>Links</h2>
+    <ol>
+      <li><a href="https://www.loc.gov/item/2014693170/">The item on loc.gov</a></li>
+      <li><a href="https://www.loc.gov/collections/bain/">George Grantham Bain Collection</a></li>
+      <li><a href="https://www.flickr.com/photos/library_of_congress/3477942505">The same photo on Flickr Commons</a></li>
+    </ol>
+  </div>
+
+  <script>
+    const button = document.getElementById("toggle-note");
+    const note = document.getElementById("catalog-note");
+    button.addEventListener("click", () => {
+      note.hidden = !note.hidden;
+      button.textContent = note.hidden ? "Show catalog note" : "Hide catalog note";
+    });
+  </script>
+</body>
+</html>
