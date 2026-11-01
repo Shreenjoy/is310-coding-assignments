@@ -40,7 +40,7 @@ and auth in one step.
 
 ## Hypothesis Username
 
-TODO: add my Hypothesis username here.
+joys3
 
 ## AI Tool/Workflow
 

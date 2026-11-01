@@ -35,4 +35,4 @@ personal access token.
 
 **Tool used:** Claude Code (Claude Opus 5.5)
 
-I asked Claude to go through my Canvas assignments and plan each one, then had it do them. It updated this README with my AI workflow (my Hypothesis username is still a TODO), wrote `first_script.py` for the optional Python homework using tennis movies with real release years, and built the Source and Style, maze, CLI, web scraping and API folders. Each of those folders has its own `ai-chat-log.md` with details. It also set up my `Shreenjoy.github.io` site for Doing It Live.
+I asked Claude to go through my Canvas assignments and plan each one, then had it do them. It updated this README with my AI workflow, wrote `first_script.py` for the optional Python homework using tennis movies with real release years, and built the Source and Style, maze, CLI, web scraping and API folders. Each of those folders has its own `ai-chat-log.md` with details. It also set up my `Shreenjoy.github.io` site for Doing It Live.
