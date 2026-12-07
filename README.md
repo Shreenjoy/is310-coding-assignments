@@ -56,5 +56,6 @@ I'm using Claude this semester, both the chat app and Claude Code in the termina
 | `python-libraries/` | Command Line Data Curation |
 | `web-scraping/` | Community Wikis and Web Scraping |
 | `api-getting-data/` | GETting Culture Across APIs |
+| `pandas-eda/` | Exploring and Visualizing Culture |
 
 Doing It Live is hosted in a separate repo, `Shreenjoy.github.io`.
